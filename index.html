@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ivory">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第一，为什么不是冠军？ · 2018 平昌冬奥冰羽图谱</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/canvas.css" />
+</head>
+<body>
+  <!-- Whisper-clean museum exhibition plaque header (ZERO pill-button soup) -->
+  <header class="plaque-bar" role="banner">
+    <div class="plaque-title-wrap">
+      <h1 class="plaque-title">第一，为什么不是冠军？</h1>
+      <span class="plaque-eyebrow">PYEONGCHANG 2018 · MEN’S SINGLES · ISU OFFICIAL PROTOCOL</span>
+    </div>
+
+    <nav class="plaque-nav" aria-label="画布联动控制">
+      <div class="text-group" id="ctrl-skaters" role="group" aria-label="主角切换">
+        <button type="button" class="text-tab is-active" data-skater="CHEN Nathan">陈巍</button>
+        <button type="button" class="text-tab" data-skater="HANYU Yuzuru">羽生</button>
+        <button type="button" class="text-tab" data-skater="UNO Shoma">宇野</button>
+        <button type="button" class="text-tab" data-skater="FERNANDEZ Javier">费尔</button>
+        <button type="button" class="text-tab" data-skater="JIN Boyang">金博洋</button>
+      </div>
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <button type="button" id="btn-overlay-hanyu" class="text-tab text-tab-teal is-active" aria-pressed="true" title="叠加羽生结弦标杆轮廓 (快捷键 H)">
+        羽生标杆
+      </button>
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <div class="text-group" id="ctrl-stage" role="group" aria-label="节目筛选">
+        <button type="button" class="text-tab is-active" data-stage="all">全赛</button>
+        <button type="button" class="text-tab" data-stage="SP">SP</button>
+        <button type="button" class="text-tab" data-stage="FS">FS</button>
+      </div>
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <div class="text-group" id="ctrl-sort" role="group" aria-label="花瓣排列">
+        <button type="button" class="text-tab is-active" data-sort="tier">按难度层</button>
+        <button type="button" class="text-tab" data-sort="order">按顺序</button>
+      </div>
+    </nav>
+
+    <div class="plaque-actions">
+      <span id="linkage-text" class="plaque-status" aria-live="polite">陈巍 · 全赛</span>
+      <button type="button" id="btn-video-modal" class="text-action" title="观看比赛实况片段 (快捷键 V)">实况</button>
+      <button type="button" id="btn-theme-toggle" class="text-action" title="切换艺术雪纸 / 炭墨丝绒版 (快捷键 T)">
+        <span id="theme-label">炭墨版</span>
+      </button>
+      <button type="button" id="btn-reset-all" class="text-action text-action-muted" title="重置全部联动 (快捷键 R)">重置</button>
+    </div>
+  </header>
+
+  <!-- Single Full-Viewport Unified Archival SVG Art Canvas -->
+  <main class="canvas-stage" aria-label="2018 平昌冬奥男单放射状冰羽复合版画图谱">
+    <svg
+      id="ice-canvas"
+      class="ice-canvas-svg"
+      viewBox="0 0 1600 940"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label="以陈巍 20 动作多层有机冰羽花瓣为核心，结合 24 人名次星流、等高星场、难度分层双翼与铜版修复标尺的单一复合 D3 交互图谱"
+    ></svg>
+  </main>
+
+  <!-- Minimal Archival Glass Tooltip -->
+  <div id="ice-tooltip" class="ice-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- On-Demand Match Footage Modal -->
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-modal-backdrop" data-close-modal="true"></div>
+    <div class="video-modal-panel">
+      <div class="video-modal-head">
+        <div>
+          <span class="modal-kicker">PYEONGCHANG 2018 · MATCH FOOTAGE</span>
+          <h2 id="video-modal-title">冰面实况高光对照</h2>
+        </div>
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="text-tab is-active" data-video-tab="chen">陈巍 · 自由滑 215.08</button>
+          <button type="button" class="text-tab" data-video-tab="hanyu">羽生结弦 · 短节目 111.68</button>
+        </div>
+        <button type="button" class="text-action" data-close-modal="true" aria-label="关闭视频弹窗">关闭 ✕</button>
+      </div>
+      <div class="video-frame-wrap">
+        <video id="modal-video-player" class="modal-video" controls playsinline preload="none">
+          <source src="assets/chen-highlight.mp4" type="video/mp4" />
+        </video>
+        <div class="video-bottom-mask" aria-hidden="true"></div>
+      </div>
+      <p id="video-caption" class="video-caption">陈巍（USA）· 自由滑六四周跳历史性爆发，单段 215.08 全场第一</p>
+    </div>
+  </div>
+
+  <!-- Official Local D3.js v7.9.2 + Verified Official ISU Data -->
+  <script defer src="vendor/d3.min.js"></script>
+  <script defer src="data/data.js"></script>
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/core/utils.js"></script>
+  <script defer src="js/core/filaments.js"></script>
+  <script defer src="js/charts/radial-mandala.js"></script>
+  <script defer src="js/charts/wing-bump.js"></script>
+  <script defer src="js/charts/wing-scatter.js"></script>
+  <script defer src="js/charts/wing-tiers-pcs.js"></script>
+  <script defer src="js/charts/wing-whatif.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

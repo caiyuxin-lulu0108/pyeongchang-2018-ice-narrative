@@ -1,0 +1,73 @@
+/* ============================================================================
+   Design Tokens — Archival Museum Print & Matte Charcoal Velvet Editions
+   Zero neon, zero sci-fi HUD clichés; restrained mineral pigments & fine ink.
+   ============================================================================ */
+
+:root {
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --bar-h: 44px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------- Primary Edition: Archival Snow-Ivory Museum Print ---------------- */
+:root[data-theme="ivory"] {
+  --paper-base: #f6f3ec;
+  --paper-wash: radial-gradient(ellipse at 50% 48%, #fcfbf7 0%, #f5f2ea 58%, #ece7dc 100%);
+  --bar-bg: rgba(246, 243, 236, 0.90);
+  --bar-line: rgba(27, 38, 50, 0.10);
+
+  --ink-primary: #1b2632;
+  --ink-secondary: #536170;
+  --ink-muted: #8b959e;
+  --hairline: rgba(27, 38, 50, 0.11);
+  --hairline-strong: rgba(27, 38, 50, 0.25);
+
+  --pigment-chen: #b84d2e;
+  --pigment-hanyu: #267580;
+  --pigment-uno: #5a7491;
+  --pigment-fer: #7e8894;
+  --pigment-jin: #4c8277;
+  --pigment-field: #aba59b;
+
+  --pigment-pos: #287a74;
+  --pigment-neg: #7a528f;
+  --pigment-gold: #ad8432;
+  --pigment-bronze: #5c7a91;
+
+  --tooltip-bg: rgba(252, 250, 245, 0.96);
+  --tooltip-border: rgba(27, 38, 50, 0.18);
+  --tooltip-shadow: 0 14px 36px rgba(27, 38, 50, 0.12);
+}
+
+/* ---------------- Alternate Edition: Matte Charcoal Velvet Print (Zero Neon) ---------------- */
+:root[data-theme="velvet"] {
+  --paper-base: #131519;
+  --paper-wash: radial-gradient(ellipse at 50% 48%, #1b1e24 0%, #14171c 56%, #0e1014 100%);
+  --bar-bg: rgba(19, 21, 25, 0.90);
+  --bar-line: rgba(236, 232, 223, 0.10);
+
+  --ink-primary: #ece8df;
+  --ink-secondary: #a4a8b0;
+  --ink-muted: #6c727d;
+  --hairline: rgba(236, 232, 223, 0.11);
+  --hairline-strong: rgba(236, 232, 223, 0.24);
+
+  --pigment-chen: #d47456;
+  --pigment-hanyu: #68aeb4;
+  --pigment-uno: #829bb8;
+  --pigment-fer: #9097a2;
+  --pigment-jin: #6da69b;
+  --pigment-field: #4f5560;
+
+  --pigment-pos: #5fa89d;
+  --pigment-neg: #a684bd;
+  --pigment-gold: #d4b26a;
+  --pigment-bronze: #7f9bb2;
+
+  --tooltip-bg: rgba(22, 25, 31, 0.96);
+  --tooltip-border: rgba(236, 232, 223, 0.18);
+  --tooltip-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+}
