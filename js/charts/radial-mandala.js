@@ -176,8 +176,8 @@
     allSlots.forEach(function (slot) {
       var pt = U.polar(CX, CY, R_HALO + 8, slot.midAngle);
       anchorMap[slot.el.key] = {
-        x: pt[0],
-        y: pt[1],
+        x: pt[0] * .9 + 80,
+        y: pt[1] * .9 + 45.6,
         angle: slot.midAngle,
         tier: slot.el.tier,
         stage: slot.el.stage
@@ -289,7 +289,7 @@
       .attr("y", 75)
       .attr("text-anchor", "middle")
       .attr("class", "plate-kicker")
-      .text("OUTWARD PETALS: +GOE  ·  INWARD DROOP: −GOE  ·  OUTER PEARLS: 9 JUDGES (J1–J9)");
+      .attr("class","reading-key").attr("y",61).text("每片冰羽代表一个动作　绿色向外加分 · 紫色向内减分　外围圆点代表裁判评分");
 
     /* ---------------- 2. Inner 24-Hour Quad Redemption Silk Chords ---------------- */
     var chordG = root.append("g").attr("class", "mandala-chords");
@@ -828,7 +828,7 @@
         .attr("font-weight", "700")
         .attr("fill", pal.inkPrimary)
         .text(
-          ael.skaterNameZh + " · " + ael.stage + " #" + ael.order + " " + ael.code +
+          (whatIfActive ? "实绩 · " : "") + ael.skaterNameZh + " · " + ael.stage + " #" + ael.order + " " + ael.code +
             "  —  BV " + U.fmt2(ael.bv) + " · GOE " + U.fmtSigned(ael.goe) +
             (ael.unanimous ? " · 9/9 全票一致" : " · 裁判极差 " + ael.judgeSpread)
         );

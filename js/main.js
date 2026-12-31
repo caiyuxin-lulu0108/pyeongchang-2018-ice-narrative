@@ -49,7 +49,7 @@
       .attr("width", 1600)
       .attr("height", 940)
       .attr("filter", "url(#paper-grain)")
-      .attr("opacity", pal.theme === "ivory" ? 0.032 : 0.025);
+      .attr("opacity", pal.theme === "ivory" ? 0.032 : 0);
 
     // Delicate mathematical figure-skating figure-8 ice-blade tracings etched onto the paper
     var samples = d3.range(0, Math.PI * 2 + 0.04, 0.04);
@@ -90,7 +90,7 @@
       .attr("class", "svg-mono")
       .attr("font-size", "8px")
       .attr("fill", pal.inkMuted)
-      .text("SOURCE: ISU OFFICIAL PROTOCOL · OWG PYEONGCHANG 2018 (30 SP · 24 FS · TOP-5 100 ELEMENTS · J1–J9)");
+      .text("ISU 平昌冬奥会男单 · 短节目 30 人 · 自由滑 24 人 · 前五名 100 个动作");
 
     bg.append("text")
       .attr("x", 1564)
@@ -99,7 +99,7 @@
       .attr("class", "svg-mono")
       .attr("font-size", "8px")
       .attr("fill", pal.inkMuted)
-      .text("HOTKEYS: [T] 雪纸/炭墨 · [H] 羽生标杆 · [V] 实况 · [R] 重置");
+      .text("[T] 切换主题 · [H] 羽生标杆 · [V] 实况 · [R] 重置");
   }
 
   function syncPlaqueBar(st) {
@@ -133,7 +133,7 @@
       var sk = U.getSkaterShortZh(st.hoveredAthlete || st.selectedAthlete);
       var stg = st.stage === "all" ? "全赛" : st.stage;
       var tr = st.tier === "all" ? "" : " · " + U.getTierShortZh(st.tier);
-      var wi = global.IceState.isWhatIfModified() ? " · 模拟中" : "";
+      var wi = global.IceState.isWhatIfModified() ? (sk === "陈巍" ? " · 模拟中" : " · 陈巍模拟") : "";
       readout.textContent = sk + " · " + stg + tr + wi;
     }
   }
@@ -219,6 +219,24 @@
     var pal = global.IceUtils.getPalette(global.IceState.get().theme);
     buildDefsAndBackdrop(svg, pal);
 
+    // Keep the center and its link anchors on the same scale.
+    layerMandala.attr("transform", "translate(80 45.6) scale(.9)");
+    layerWingBump.attr("transform","translate(-16 -24) scale(1.1)");
+    layerWingScatter.attr("transform","translate(-16 -71) scale(1.1)");
+    layerWingTiers.attr("transform","translate(-144 -24) scale(1.1)");
+    layerWingWhatIf.attr("transform","translate(-144 -85) scale(1.1)");
+    var guide = document.getElementById("read-guide");
+    var panel = document.getElementById("guide-content");
+    function showGuide(open) {
+      panel.hidden = !open;
+      guide.setAttribute("aria-expanded",String(open));
+      guide.textContent = open ? "收起读图说明 ×" : "如何读图 ＋";
+    }
+    guide.onclick = function(){ showGuide(panel.hidden); };
+    document.addEventListener("click",function(e){
+      if (!panel.hidden && !e.target.closest(".guide")) showGuide(false);
+    });
+    document.addEventListener("keydown",function(e){if(e.key==="Escape") showGuide(false);});
     global.IceFilaments.init(layerFilaments);
     global.WingBump.init(layerWingBump);
     global.WingScatter.init(layerWingScatter);

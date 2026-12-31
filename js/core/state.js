@@ -1,6 +1,6 @@
 /* ============================================================================
    IceState — Unified Reactive Bus for the Archival Ice-Feather Print Canvas
-   Default theme: "ivory" (Museum Snow-Ivory Print) | Alternate: "velvet"
+   Default theme: velvet (black) | Alternate: ivory
    ============================================================================ */
 (function (global) {
   "use strict";
@@ -23,7 +23,8 @@
     hoveredElementKey: null,
     selectedElementKey: "chen-nathan:SP:1",
     activeWing: null,
-    theme: "ivory",         // "ivory" (Museum Print Default) | "velvet" (Charcoal Matte)
+    tierMetric: "sum",
+    theme: "velvet",        
     whatIf: Object.assign({}, DEFAULT_WHATIF)
   };
 
@@ -72,6 +73,7 @@
     setAthlete: function (name, source) {
       if (!name || state.selectedAthlete === name) return;
       state.selectedAthlete = name;
+      state.whatIf = Object.assign({}, DEFAULT_WHATIF);
       var data = global.SKATING_DATA;
       if (data && data.top5 && data.top5[name]) {
         if (name === "CHEN Nathan") {
@@ -141,6 +143,11 @@
       emit("activeWing", source);
     },
 
+    setTierMetric: function(metric) {
+      state.tierMetric = metric;
+      emit("rightWingMode", "tiers");
+    },
+
     setWhatIf: function (patch, source) {
       var next = Object.assign({}, state.whatIf, patch);
       if (next.combo === "actual") {
@@ -152,20 +159,30 @@
       if (state.selectedAthlete !== "CHEN Nathan") {
         state.selectedAthlete = "CHEN Nathan";
       }
+      state.hoveredAthlete = null;
+      state.selectedElementKey = null;
+      state.hoveredElementKey = null;
+      if (state.stage === "FS") state.stage = "all";
+      state.tier = "all";
       emit("whatIf", source);
     },
 
     applyWhatIfPreset: function (preset, source) {
       if (preset === "actual") {
         state.whatIf = Object.assign({}, DEFAULT_WHATIF);
-      } else if (preset === "bronze") {
+      } else if (preset === "pair") {
+        state.whatIf = { combo: "actual", g1: "actual", g2: 0, g3: 0 };
+      } else if (preset === "combo") {
         state.whatIf = { combo: "2T", g1: 0, g2: 0, g3: 0 };
-      } else if (preset === "silver") {
-        state.whatIf = { combo: "3T", g1: 1, g2: 1, g3: 1 };
       } else if (preset === "gold") {
         state.whatIf = { combo: "3T", g1: 2, g2: 2, g3: 2 };
       }
       state.selectedAthlete = "CHEN Nathan";
+      state.hoveredAthlete = null;
+      state.selectedElementKey = null;
+      state.hoveredElementKey = null;
+      if (state.stage === "FS") state.stage = "all";
+      state.tier = "all";
       emit("whatIf", source);
     },
 
@@ -191,6 +208,7 @@
       state.tier = "all";
       state.sortMode = "tier";
       state.rightWingMode = "tiers";
+      state.tierMetric = "sum";
       state.hoveredElementKey = null;
       state.selectedElementKey = "chen-nathan:SP:1";
       state.activeWing = null;

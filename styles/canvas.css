@@ -158,6 +158,7 @@ button:focus-visible {
 
 /* ---------------- Full-Viewport Unified SVG Stage ---------------- */
 .canvas-stage {
+  position: relative;
   width: 100vw;
   height: calc(100vh - var(--bar-h));
   display: flex;
@@ -416,3 +417,33 @@ button:focus-visible {
     transition-duration: 0.01ms;
   }
 }
+
+.guide { position:absolute; top:1%; left:50%; transform:translateX(-50%); z-index:3; text-align:center; }
+.guide button { color:var(--ink-secondary); font:inherit; font-size:14px; padding:5px 12px; background:none; border:0; cursor:pointer; }
+.guide section { position:absolute; left:50%; transform:translateX(-50%); width:min(430px,90vw); padding:22px; background:var(--tooltip-bg); border:1px solid var(--hairline-strong); text-align:left; font-size:15px; line-height:1.7; box-shadow:0 12px 40px #0004; }
+.guide p {margin:10px 0 0}
+.positive {color:#287a59} .negative {color:#82559c}
+[data-theme="velvet"] .positive {color:#77d5a9}
+[data-theme="velvet"] .negative {color:#d5a4ed}
+#ice-canvas .plate-title {font-size:17px}
+#ice-canvas .plate-kicker {font-size:10px}
+#layer-mandala .reading-key {font-size:17px; fill:var(--ink-secondary);letter-spacing:0}
+#layer-wing-whatif text[font-size^="8"], #layer-wing-whatif text[font-size^="9"],
+#layer-wing-tiers text[font-size^="8"], #layer-wing-tiers text[font-size^="9"],
+#layer-wing-scatter text[font-size^="8"], #layer-wing-bump text[font-size^="8"] {font-size:12px}
+#layer-mandala text[font-size^="9"], #layer-mandala text[font-size^="10"] {font-size:14px}
+@media(max-width:1400px){.plaque-eyebrow{display:none}}
+
+#layer-wing-bump text[font-size^="9"], #layer-wing-scatter text[font-size^="9"] {font-size:12px}
+#layer-wing-whatif .svg-hit text[font-size="9.8px"] {font-size:14px}
+#layer-mandala text[font-size="8.8px"] {font-size:13px}
+#layer-mandala text[font-size="11.5px"] {font-size:15px}
+#layer-mandala text[font-size="13px"] {font-size:16px}
+#layer-mandala text[font-size="8.5px"] {font-size:12px}
+#layer-mandala text[font-size="7.8px"] {font-size:10px}
+#layer-backdrop text {font-size:10px}
+.guide button:hover {color:var(--ink-primary)}
+
+.epilogue {position:absolute; bottom:1%; left:50%; transform:translateX(-50%); color:var(--ink-secondary); font-size:13px}
+.epilogue summary {cursor:pointer}
+.epilogue p {position:absolute; bottom:100%; left:50%; transform:translateX(-50%); width:min(350px,85vw); padding:16px; background:var(--tooltip-bg); line-height:1.7; border:1px solid var(--hairline-strong)}

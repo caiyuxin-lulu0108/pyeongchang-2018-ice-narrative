@@ -26,7 +26,7 @@
   function buildWingPetal(x0, x1, cy, halfH) {
     var dx = x1 - x0;
     if (Math.abs(dx) < 2) {
-      dx = dx >= 0 ? 4 : -4;
+      dx = dx === 0 ? 0 : dx > 0 ? 2 : -2;
       x1 = x0 + dx;
     }
     var c1x = x0 + dx * 0.36;
@@ -79,7 +79,7 @@
       .attr("x", 1198)
       .attr("y", 79)
       .attr("class", "plate-title")
-      .text(st.rightWingMode === "tiers" ? skater.nameZh + " · 难度分层双翼" : "PCS 五维艺术花冠");
+      .text(st.rightWingMode === "tiers" ? skater.nameZh + " · 实绩分层" : "PCS 五维艺术花冠");
 
     [
       { id: "tiers", label: "难度双翼", x: 1502 },
@@ -97,7 +97,7 @@
         .attr("x", tab.x)
         .attr("y", 78)
         .attr("text-anchor", "middle")
-        .attr("font-size", "10px")
+        .attr("font-size", "12px")
         .attr("font-weight", active ? "700" : "500")
         .attr("fill", active ? pal.chen : pal.inkMuted)
         .text(tab.label);
@@ -130,8 +130,27 @@
 
   /* ---------------- Mode A: Symmetric Organic Butterfly Petals per Difficulty Tier ---------------- */
   function renderButterflyTiers(g, d3, skater, hanyu, activeName, st, U, pal) {
-    var xScale = d3.scaleLinear().domain([-10.5, 11.5]).range([1228, 1536]);
+    var metric = st.tierMetric;
+    var rate = metric === "rate";
+    function value(d) {
+      if (!d.count) return null;
+      return rate ? d.posCount / d.count : metric === "mean" ? d.meanGoe : d.goe;
+    }
+    function label(v) {
+      if (v === null) return "无动作";
+      return rate ? +(v * 100).toFixed(1) + "%" : U.fmtSigned(v);
+    }
+    var xScale = d3.scaleLinear().domain(rate ? [0,1] : metric === "mean" ? [-4,4] : [-10,10])
+      .range([1276,1502]);
     var zeroX = xScale(0);
+    [["sum","GOE 合计"],["mean","平均 GOE"],["rate","正 GOE 占比"]].forEach(function(opt,i){
+      var tab = g.append("g").attr("class","svg-hit").attr("transform","translate("+(1255+i*121)+" 106)")
+        .on("click",function(){global.IceState.setTierMetric(opt[0]);});
+      tab.append("text").attr("text-anchor","middle").attr("y",4).attr("font-size",13)
+        .attr("font-weight",metric===opt[0]?700:400).attr("fill",metric===opt[0]?pal.inkPrimary:pal.inkMuted).text(opt[1]);
+      if(metric===opt[0]) tab.append("path").attr("d","M-34 8H34").attr("stroke",pal.inkPrimary);
+      tab.append("rect").attr("x",-57).attr("y",-14).attr("width",114).attr("height",26).attr("fill","transparent");
+    });
 
     // Central botanical stem meridian
     g.append("line")
@@ -142,24 +161,6 @@
       .attr("stroke", pal.hairlineStrong)
       .attr("stroke-width", 0.75)
       .attr("stroke-dasharray", "2 4");
-
-    g.append("text")
-      .attr("x", zeroX - 14)
-      .attr("y", 107)
-      .attr("text-anchor", "end")
-      .attr("class", "svg-mono")
-      .attr("font-size", "8.2px")
-      .attr("fill", pal.neg)
-      .text("◀ 负向折损");
-
-    g.append("text")
-      .attr("x", zeroX + 14)
-      .attr("y", 107)
-      .attr("text-anchor", "start")
-      .attr("class", "svg-mono")
-      .attr("font-size", "8.2px")
-      .attr("fill", pal.pos)
-      .text("正向兑现 ▶");
 
     var rowTops = [132, 220, 308];
 
@@ -214,10 +215,10 @@
         .text("SP " + spD.count + " · FS " + fsD.count);
 
       function drawOrganicWing(val, cy, stageTag, stageKey) {
-        var x1 = xScale(val);
-        var col = val >= 0 ? pal.pos : pal.neg;
+        var x1 = xScale(val || 0);
+        var col = val === 0 ? pal.inkSecondary : val > 0 ? pal.pos : pal.neg;
         var deepCol = val >= 0 ? pal.posDeep : pal.negDeep;
-        var halfH = 8.5;
+        var halfH = val === 0 ? 0 : 8.5;
 
         // Stage micro-tag at left margin
         rg.append("text")
@@ -259,9 +260,9 @@
 
         // Optional Hanyu benchmark diamond placed cleanly along the axis
         var hx = x1;
-        var showH = st.overlayHanyu && activeName !== "HANYU Yuzuru" && hanyu;
+        var showH = st.overlayHanyu && activeName !== "HANYU Yuzuru" && hanyu && hanyu.tierSummary[stageKey][tier.key].count;
         if (showH) {
-          var hVal = hanyu.tierSummary[stageKey][tier.key].goe;
+          var hVal = value(hanyu.tierSummary[stageKey][tier.key]);
           hx = xScale(hVal);
           rg.append("path")
             .attr("transform", "translate(" + hx.toFixed(1) + "," + cy.toFixed(1) + ")")
@@ -272,7 +273,7 @@
         }
 
         // Value readout safely positioned outside BOTH petal tip & Hanyu diamond
-        var lx =
+        var lx = rate ? x1 + 9 :
           val >= 0
             ? Math.min(1560, Math.max(x1, showH ? hx : x1) + 9)
             : x1 - 7;
@@ -286,11 +287,11 @@
           .attr("font-size", "9.2px")
           .attr("font-weight", "600")
           .attr("fill", col)
-          .text(U.fmtSigned(val));
+          .text(label(val));
       }
 
-      drawOrganicWing(spD.goe, y0 + 22, "SP", "SP");
-      drawOrganicWing(fsD.goe, y0 + 44, "FS", "FS");
+      drawOrganicWing(value(spD), y0 + 22, "SP", "SP");
+      drawOrganicWing(value(fsD), y0 + 44, "FS", "FS");
 
       // Transparent hit box for smooth click & hover
       rg.append("rect")
@@ -305,9 +306,12 @@
         U.showTooltip(
           '<div class="tip-head"><span class="tip-title" style="color:' + tCol + '">' +
             skater.nameZh + " · " + tier.zh + '</span></div>' +
-            '<div class="tip-row"><span>SP 执行分 GOE</span><strong>' + U.fmtSigned(spD.goe) + " (BV " + U.fmt2(spD.bv) + ")</strong></div>" +
-            '<div class="tip-row"><span>FS 执行分 GOE</span><strong>' + U.fmtSigned(fsD.goe) + " (BV " + U.fmt2(fsD.bv) + ")</strong></div>" +
-            '<div class="tip-row"><span>24小时反差</span><strong>' + U.fmtSigned(fsD.goe - spD.goe) + "</strong></div>" +
+            ["SP","FS"].map(function(stage) {
+              var d = skater.tierSummary[stage][tier.key];
+              return '<div class="tip-row"><span>' + stage + ' · ' + d.count + ' 个动作</span><strong>' +
+                label(value(d)) + (rate ? ' ('+d.posCount+'/'+d.count+')' : ' 分') + '</strong></div>';
+            }).join("") +
+            '<div class="tip-foot">' + (rate ? '正 GOE 动作数 ÷ 全部动作数' : metric==="mean" ? 'GOE 分值合计 ÷ 动作数' : '全部动作执行加减分之和') + '</div>' +
             '<div class="tip-foot">点击锁定此难度层，丝线直连中央冰花</div>',
           event
         );
@@ -330,7 +334,7 @@
       .attr("fill", pal.inkMuted)
       .text(
         st.overlayHanyu && activeName !== "HANYU Yuzuru"
-          ? "◇ 青色空心菱 = 羽生同层标杆 · 点击任一双翼联动中央"
+          ? "◇ 蓝色菱形为羽生实绩 · 点击分层查看动作"
           : "点击任一难度双翼，丝线直连中央冰花扇区"
       );
   }

@@ -1,6 +1,6 @@
 /* ============================================================================
    WingWhatIf (Bottom-Right: x 1196..1566, y 492..890)
-   Engraved Copperplate Semicircular Medal Arc + 2022 Beijing 332.60 Coda Star
+   Engraved Copperplate Semicircular Medal Arc + 2018 thresholds
    + 3 Whisper-Thin Copperplate Micro-Tracks with Clickable Mineral Pearls
    (ZERO boxed form buttons anywhere!)
    ============================================================================ */
@@ -33,13 +33,13 @@
       .attr("x", 1198)
       .attr("y", 512)
       .attr("class", "plate-kicker")
-      .text("PLATE IV · REPAIR DIAL & 2022 CODA");
+      .text("PLATE IV · REPAIR DIAL");
 
     g.append("text")
       .attr("x", 1198)
       .attr("y", 533)
       .attr("class", "plate-title")
-      .text("铜版修复标尺");
+      .text("陈巍短节目模拟");
 
     g.append("text")
       .attr("x", 1564)
@@ -48,7 +48,7 @@
       .attr("class", "svg-mono")
       .attr("font-size", "9px")
       .attr("fill", modified ? pal.gold : pal.inkMuted)
-      .text(modified ? U.fmtSigned(evalRes.gain) + " → " + evalRes.medalZh : "ISU 2089 规则约束");
+      .text(modified ? U.fmtSigned(evalRes.gain) + " → " + evalRes.medalZh : "");
 
     g.append("line")
       .attr("x1", 1198)
@@ -63,10 +63,10 @@
     var cy = 678;
     var R_ARC = 108;
     var R_WASH_IN = 98;
-    var R_BEIJING = 122;
+    var R_LABEL = 122;
 
     var minScore = 294;
-    var maxScore = 336;
+    var maxScore = 322;
     var angScale = d3
       .scaleLinear()
       .domain([minScore, maxScore])
@@ -111,7 +111,7 @@
     }
 
     // Fine etched 2-point scale ticks
-    for (var s = 296; s <= 336; s += 2) {
+    for (var s = 296; s <= maxScore; s += 2) {
       var a = angScale(s);
       var major = s % 10 === 0;
       var p0 = U.polar(cx, cy, R_ARC + 1, a);
@@ -125,8 +125,9 @@
     // Milestone ticks (Actual / Bronze / Gold)
     [
       { v: 297.35, label: "实际", col: pal.chen },
-      { v: 305.24, label: "铜 305.2", col: pal.bronze },
-      { v: 317.85, label: "金 317.9", col: pal.gold }
+      { v: 305.24, label: "铜 305.24", col: pal.bronze },
+      { v: 306.90, label: "银 306.90", col: pal.inkSecondary },
+      { v: 317.85, label: "金 317.85", col: pal.gold }
     ].forEach(function (m) {
       var ma = angScale(m.v);
       var pA = U.polar(cx, cy, R_WASH_IN - 2, ma);
@@ -135,7 +136,7 @@
         .attr("x1", pA[0]).attr("y1", pA[1]).attr("x2", pB[0]).attr("y2", pB[1])
         .attr("stroke", m.col).attr("stroke-width", 1.0);
 
-      var lp = U.polar(cx, cy, m.v > 315 ? R_BEIJING + 11 : R_ARC + 16, ma);
+      var lp = U.polar(cx, cy, m.v === 306.90 ? R_LABEL - 37 : R_ARC + 17, ma);
       g.append("text")
         .attr("x", lp[0]).attr("y", lp[1] + 2)
         .attr("text-anchor", ma < -0.25 ? "end" : ma > 0.25 ? "start" : "middle")
@@ -148,56 +149,6 @@
         .style("stroke-linejoin", "round")
         .text(m.label);
     });
-
-    // Outer 2022 Beijing Coda Hairline Arc (297.35 -> 332.60 ★)
-    g.append("path")
-      .attr("transform", "translate(" + cx + "," + cy + ")")
-      .attr(
-        "d",
-        d3.arc().innerRadius(R_BEIJING - 0.5).outerRadius(R_BEIJING + 0.5)({
-          startAngle: angScale(297.35),
-          endAngle: angScale(332.6)
-        })
-      )
-      .attr("fill", pal.gold)
-      .attr("opacity", 0.42);
-
-    var bPt = U.polar(cx, cy, R_BEIJING, angScale(332.6));
-    var bG = g
-      .append("g")
-      .attr("transform", "translate(" + bPt[0].toFixed(1) + "," + bPt[1].toFixed(1) + ")")
-      .style("cursor", "pointer")
-      .on("mouseenter", function (event) {
-        U.showTooltip(
-          '<div class="tip-head"><span class="tip-title" style="color:' + pal.gold + '">2022 北京冬奥 · 宿命闭环</span></div>' +
-            '<div class="tip-row"><span>陈巍夺金总分</span><strong>332.60 (#1)</strong></div>' +
-            '<div class="tip-row"><span>短节目 (世界纪录)</span><strong>113.97 (#1)</strong></div>' +
-            '<div class="tip-row"><span>自由滑 (5四周)</span><strong>218.63 (#1)</strong></div>' +
-            '<div class="tip-row"><span>羽生 (挑战 4A)</span><strong>283.21 (#4)</strong></div>' +
-            '<div class="tip-foot">注：2018–19 赛季起 ISU 改制为 ±5 GOE，跨届不可直接线性等同。</div>',
-          event
-        );
-      })
-      .on("mousemove", function (event) { U.moveTooltip(event); })
-      .on("mouseleave", function () { U.hideTooltip(); });
-
-    bG.append("path")
-      .attr("d", "M 0,-4.5 L 1.4,-1.4 L 4.5,0 L 1.4,1.4 L 0,4.5 L -1.4,1.4 L -4.5,0 L -1.4,-1.4 Z")
-      .attr("fill", pal.gold);
-
-    bG.append("text")
-      .attr("x", 7).attr("y", -4)
-      .attr("class", "svg-mono")
-      .attr("font-size", "7.8px")
-      .attr("fill", pal.gold)
-      .text("2022北京");
-
-    bG.append("text")
-      .attr("x", 7).attr("y", 6)
-      .attr("class", "svg-mono")
-      .attr("font-size", "7.8px")
-      .attr("fill", pal.inkMuted)
-      .text("332.60★");
 
     // Delicate Peripheral Diamond Pointer on the Engraved Rim (never obscures center digits!)
     var curAng = angScale(evalRes.total);
@@ -236,7 +187,7 @@
       .text(
         modified
           ? "模拟 #" + evalRes.rank + " " + evalRes.medalZh + " · BV+" + U.fmt2(evalRes.deltaBv) + " / GOE+" + U.fmt2(evalRes.deltaGoe)
-          : "真实第 5 名 · 距铜牌差 −7.89"
+          : "真实第 5 名 · 距铜牌还差 7.89 分"
       );
 
     /* ---------------- Lower Half: 3 Whisper-Thin Copperplate Pearl Micro-Tracks (ZERO form boxes!) ---------------- */
@@ -359,7 +310,7 @@
       754,
       "4Lz 质量",
       [
-        { v: "actual", t: "原−4" },
+        { v: "actual", t: "实际" },
         { v: 0, t: "0" },
         { v: 1, t: "+1" },
         { v: 2, t: "+2" }
@@ -373,7 +324,7 @@
       794,
       "4T 质量",
       [
-        { v: "actual", t: "原−2.6" },
+        { v: "actual", t: "实际" },
         { v: 0, t: "0" },
         { v: 1, t: "+1" },
         { v: 2, t: "+2" }
@@ -387,7 +338,7 @@
       834,
       "3A 质量",
       [
-        { v: "actual", t: "原−3" },
+        { v: "actual", t: "实际" },
         { v: 0, t: "0" },
         { v: 1, t: "+1" },
         { v: 2, t: "+2" }
@@ -398,11 +349,11 @@
     );
 
     // Whisper-clean underlined editorial preset links (ZERO boxy buttons!)
-    var presetRowY = 874;
+    var presetRowY = 875;
     var presets = [
-      { id: "bronze", t: "过铜牌线", x: 1244, col: pal.bronze },
-      { id: "silver", t: "冲银牌", x: 1334, col: pal.hanyu },
-      { id: "gold", t: "近金牌", x: 1418, col: pal.gold },
+      { id: "pair", t: "改善两跳", x: 1244, col: pal.bronze },
+      { id: "combo", t: "补回连跳", x: 1334, col: pal.hanyu },
+      { id: "gold", t: "接近冠军", x: 1418, col: pal.gold },
       { id: "actual", t: "还原真实", x: 1510, col: pal.inkMuted }
     ];
 
@@ -436,7 +387,7 @@
         .attr("x", pr.x - 32)
         .attr("y", presetRowY - 12)
         .attr("width", 64)
-        .attr("height", 20)
+        .attr("height", 24)
         .attr("fill", "transparent");
     });
 
@@ -447,7 +398,7 @@
       .attr("class", "svg-mono")
       .attr("font-size", "7.8px")
       .attr("fill", pal.inkMuted)
-      .text("固定 PCS、FS 与 −1.00 扣分 · 2022 为 ±5 GOE 改制成绩");
+      .text("按等级试算 · 固定 PCS、自由滑与 1 分扣分");
   }
 
   global.WingWhatIf = {

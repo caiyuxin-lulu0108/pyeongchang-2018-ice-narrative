@@ -15,7 +15,7 @@
   ```bash
   python3 -m http.server 8765 --bind 127.0.0.1
   ```
-  浏览器访问 `http://127.0.0.1:8765/index.html`（项目报告页访问 `http://127.0.0.1:8765/docs/report.html`）。
+  浏览器访问 `http://127.0.0.1:8765/index.html`。项目文档为提交文件夹中的 `实验5-冰点集.pdf`。
 
 ### 快捷键一览
 - `T`：一键切换 **「深邃午夜冰穹（暗色展板）」** / **「博物馆雪纸铜版画（浅色印刷级）」** 双主题；
@@ -28,7 +28,7 @@
 ## 项目目录结构
 
 ```text
-pyeongchang-2018-ice-narrative/
+skating/
 ├── index.html                  # 极简顶栏 + 100vw×100vh 统一 SVG 画布 + 高光视频弹窗
 ├── vendor/
 │   └── d3.min.js               # 官方 D3.js v7.9.2（本地离线）
@@ -45,7 +45,7 @@ pyeongchang-2018-ice-narrative/
 │   │   ├── wing-bump.js        # 左上：24 人名次大反转星流（d3.curveBumpX）
 │   │   ├── wing-scatter.js     # 左下：全场 SP×FS 等分星场 + 实时 What-If 模拟轨迹
 │   │   ├── wing-tiers-pcs.js   # 右上：陈巍本人三难度层冰棱对照 ↔ PCS 五维艺术星芒
-│   │   └── wing-whatif.js      # 右下：瑞士天文钟式 What-If 奖牌弧仪 + 2022 北京 332.60 宿命外环
+│   │   └── wing-whatif.js      # 右下：瑞士天文钟式 What-If 奖牌弧仪 宿命外环
 │   └── main.js                 # 主控入口、SVG 光学滤镜与花滑 8 字冰痕背景、快捷键绑定
 ├── data/
 │   ├── protocol.pdf            # ISU 2018 平昌官方原始协议（228 页）
@@ -53,10 +53,7 @@ pyeongchang-2018-ice-narrative/
 │   ├── data.json / data.js     # 全量校验后的结构化数据（30 SP / 24 FS / 前五名 100 动作 / J1–J9）
 ├── scripts/
 │   └── prepare.py              # 官方协议提取与 6 项零误差数学断言校验脚本
-├── assets/                     # 比赛高光视频与视觉资源
-└── docs/
-    ├── report.html             # 可直接浏览器打印导出 PDF 的实验 5 项目文档（含队员姓名学号位）
-    └── demo-script-4min.md     # 4 分钟上台口播逐字稿与鼠标交互节拍表
+└── assets/                     # 比赛高光视频与视觉资源
 ```
 
 ---
@@ -64,4 +61,5 @@ pyeongchang-2018-ice-narrative/
 ## 数据来源与严谨边界（“信”）
 - 2018 平昌全部个人赛成绩、前五名 100 个动作与 9 位实名裁判（`J1`–`J9`）原始 GOE 及 PCS 打分均解析自 ISU 官方协议 `data/protocol.pdf` 与 `SP.html`/`FS.html`，通过 `TES + PCS - DED === Score` 与逐动作求和 `=== TES` 零误差断言校验。
 - What-If 沙盘严格遵循 2017–2018 赛季 **ISU 2089 号通告** GOE 分值换算表，固定 PCS、自由滑成绩及实际 `−1.00` 摔倒扣分。
-- 2022 北京冬奥尾声数据明确标注 2018–19 赛季起 ISU 将 GOE 从 `±3` 改制为 `±5` 的评分口径差异，避免跨规则直接线性混淆。
+
+页面默认黑底。右上实绩分层支持 GOE 合计、平均 GOE 和正 GOE 占比。右下模拟只针对陈巍，切换选手即恢复真实成绩。

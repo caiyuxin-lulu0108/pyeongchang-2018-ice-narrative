@@ -26,7 +26,7 @@
   --hairline-strong: rgba(27, 38, 50, 0.25);
 
   --pigment-chen: #b84d2e;
-  --pigment-hanyu: #267580;
+  --pigment-hanyu: #3469a5;
   --pigment-uno: #5a7491;
   --pigment-fer: #7e8894;
   --pigment-jin: #4c8277;
@@ -44,19 +44,19 @@
 
 /* ---------------- Alternate Edition: Matte Charcoal Velvet Print (Zero Neon) ---------------- */
 :root[data-theme="velvet"] {
-  --paper-base: #131519;
-  --paper-wash: radial-gradient(ellipse at 50% 48%, #1b1e24 0%, #14171c 56%, #0e1014 100%);
-  --bar-bg: rgba(19, 21, 25, 0.90);
+  --paper-base: #000000;
+  --paper-wash: none;
+  --bar-bg: #000;
   --bar-line: rgba(236, 232, 223, 0.10);
 
   --ink-primary: #ece8df;
   --ink-secondary: #a4a8b0;
-  --ink-muted: #6c727d;
+  --ink-muted: #a0aaba;
   --hairline: rgba(236, 232, 223, 0.11);
   --hairline-strong: rgba(236, 232, 223, 0.24);
 
   --pigment-chen: #d47456;
-  --pigment-hanyu: #68aeb4;
+  --pigment-hanyu: #85baff;
   --pigment-uno: #829bb8;
   --pigment-fer: #9097a2;
   --pigment-jin: #6da69b;

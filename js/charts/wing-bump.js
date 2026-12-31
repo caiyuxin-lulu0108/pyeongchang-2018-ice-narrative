@@ -48,7 +48,7 @@
       .attr("class", "svg-mono")
       .attr("font-size", "9.5px")
       .attr("fill", pal.chen)
-      .text("#17 → #1 → #5");
+      .text("陈巍 17 → 1 → 5");
 
     g.append("line")
       .attr("x1", 36)
@@ -134,7 +134,7 @@
         .attr("stroke", col)
         .attr("stroke-width", isFocus ? 2.2 : isTop5 ? 1.15 : 0.6)
         .attr("stroke-linecap", "round")
-        .attr("opacity", isFocus ? 0.96 : isTop5 ? 0.56 : 0.22);
+        .attr("opacity", isFocus ? 0.96 : isTop5 ? 0.70 : 0.38);
 
       if (isTop5 || isFocus) {
         pts.forEach(function (pt) {
@@ -147,9 +147,12 @@
             .attr("stroke-width", 1.1);
         });
 
+        var labelY = yScale(sk.finalRank) + (sk.finalRank - 1) * 2.5;
+        sg.append("line").attr("x1",colX[2]+3).attr("x2",colX[2]+12)
+          .attr("y1",yScale(sk.finalRank)).attr("y2",labelY).attr("stroke",col).attr("stroke-width",0.7);
         sg.append("text")
-          .attr("x", colX[2] + 9)
-          .attr("y", yScale(sk.finalRank) + 3.5)
+          .attr("x", colX[2] + 15)
+          .attr("y", labelY + 3.5)
           .attr("class", isFocus ? "svg-serif" : "")
           .attr("font-size", isFocus ? "10.5px" : "9.2px")
           .attr("font-weight", isFocus ? "700" : "500")

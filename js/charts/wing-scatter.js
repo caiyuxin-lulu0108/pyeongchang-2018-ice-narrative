@@ -212,9 +212,9 @@
           .attr("fill", pal.gold);
 
         g.append("text")
-          .attr("x", cx1)
-          .attr("y", cy1 - 10)
-          .attr("text-anchor", "middle")
+          .attr("x", cx1 + 9)
+          .attr("y", cy1 + 4)
+          .attr("text-anchor", "start")
           .attr("class", "svg-mono")
           .attr("font-size", "8.5px")
           .attr("font-weight", "600")

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="ivory">
+<html lang="zh-CN" data-theme="velvet">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,7 +50,7 @@
       <span id="linkage-text" class="plaque-status" aria-live="polite">陈巍 · 全赛</span>
       <button type="button" id="btn-video-modal" class="text-action" title="观看比赛实况片段 (快捷键 V)">实况</button>
       <button type="button" id="btn-theme-toggle" class="text-action" title="切换艺术雪纸 / 炭墨丝绒版 (快捷键 T)">
-        <span id="theme-label">炭墨版</span>
+        <span id="theme-label">雪纸版</span>
       </button>
       <button type="button" id="btn-reset-all" class="text-action text-action-muted" title="重置全部联动 (快捷键 R)">重置</button>
     </div>
@@ -66,6 +66,19 @@
       role="img"
       aria-label="以陈巍 20 动作多层有机冰羽花瓣为核心，结合 24 人名次星流、等高星场、难度分层双翼与铜版修复标尺的单一复合 D3 交互图谱"
     ></svg>
+    <aside class="guide">
+      <button id="read-guide" aria-expanded="false" aria-controls="guide-content">如何读图 ＋</button>
+      <section id="guide-content" hidden>
+        <strong>一片冰羽代表一个技术动作</strong>
+        <p>左半圈是短节目（SP），右半圈是自由滑（FS）。点选冰羽可查看动作得分和九位裁判的评分。</p>
+        <p><b class="positive">绿色向外</b> 表示执行加分，<b class="negative">紫色向内</b> 表示执行减分。外围圆点代表裁判评分，蓝色虚线是羽生的参考轮廓。</p>
+        <p>右上可切换实际成绩的统计方式。右下只模拟陈巍的短节目，金色标出模拟变化。按 R 恢复实绩。</p>
+      </section>
+    </aside>
+    <details class="epilogue">
+      <summary>尾声 · 北京 2022</summary>
+      <p>四年后，陈巍在北京冬奥会以 332.60 分夺冠。不过花滑比赛规则改版，两届比赛的 GOE 评分等级从 ±3 改为 ±5，故分数不能直接对比。</p>
+    </details>
   </main>
 
   <!-- Minimal Archival Glass Tooltip -->
@@ -108,5 +121,6 @@
   <script defer src="js/charts/wing-tiers-pcs.js"></script>
   <script defer src="js/charts/wing-whatif.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/snow.js"></script>
 </body>
 </html>
